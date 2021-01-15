@@ -1,3 +1,5 @@
+import json
+
 class God:
     def __init__(self, god):
         self.id = god['id']
@@ -39,6 +41,9 @@ class God:
         #TODO: Abilities and basic attack
 #        self. = god['basicAttack']['itemDescription']['menuitems']
     
+    def toJSON(self):
+        return str(json.dumps(self.__dict__))
+
     def is_physical(self):
         return self.role in ["Warrior", "Hunter", "Assassin"]
 
@@ -64,13 +69,19 @@ class Item:
 
 class GodDB:
     def __init__(self, gods_json):
-        self.god_db = {}
+        self.db = {}
         for god_json in gods_json:
             god = God(god_json)
-            self.god_db[god.id] = god
+            self.db[god.id] = god
 
-    def get_god(self, god_id):
-        return self.god_db[god_id]
+    def get(self, god_id):
+        try:
+            return self.db[god_id]
+        except:
+            return None
+
+    def get_all(self):
+        return self.db.values()
 
 
 class ItemDB:
