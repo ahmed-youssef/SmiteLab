@@ -1,9 +1,12 @@
-import datetime, hashlib
+import datetime
+import hashlib
 import requests
 from enum import Enum
 
-#Definitions
+# Definitions
 SVC_URL = "http://api.smitegame.com/smiteapi.svc/"
+
+
 class LanguageCodes(Enum):
     English = 1
     German = 2
@@ -16,10 +19,10 @@ class LanguageCodes(Enum):
     Polish = 12
 
 
-#Class
+# Class
 class SmiteApi:
 
-    #Private Methods
+    # Private Methods
     def __init__(self, dev_id, auth_key):
         self.dev_id = dev_id
         self.auth_key = auth_key
@@ -39,7 +42,7 @@ class SmiteApi:
         url += timestamp
         return url
 
-    #Smite Debug APIs 
+    # Smite Debug APIs
     def ping(self):
         url = SVC_URL + "ping" + "json"
         return requests.get(url).json()
@@ -78,4 +81,3 @@ class SmiteApi:
     def get_patch_version(self):
         patch_info = self.get_patch_info()
         return float(patch_info['version_string'])
-

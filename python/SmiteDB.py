@@ -1,5 +1,6 @@
 import json
 
+
 class God:
     def __init__(self, god):
         self.id = god['id']
@@ -38,9 +39,9 @@ class God:
         self.passive_img = god['godAbility5_URL']
         self.card_img = god['godCard_URL']
         self.icon_img = god['godIcon_URL']
-        #TODO: Abilities and basic attack
+        # TODO: Abilities and basic attack
 #        self. = god['basicAttack']['itemDescription']['menuitems']
-    
+
     def toJSON(self):
         return str(json.dumps(self.__dict__))
 
@@ -62,7 +63,7 @@ class Item:
         self.restricted_roles = item['RestrictedRoles']
         self.root_id = item['RootItemId']
         self.child_id = item['ChildItemId']
-        #TODO: Item Stats
+        # TODO: Item Stats
 #        self. = item['ItemDescription']['Menuitems']
 #        self.passive = item['SecondaryDescription']
 
@@ -112,5 +113,3 @@ class ItemDB:
         if item.tier == 3:
             cost += self.item_db[item.child_id].price
         return cost
-    
-       

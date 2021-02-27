@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Ahmed Youssef">
+    <title>Smitecraft</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+
+    <!-- Custom styles for this template -->
+    <link href="../css/main.css" rel="stylesheet">
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+      <div class="container-lg">
+        <a class="navbar-brand" href="index.html">
+          <img src="../img/logo.png" alt="" width="30" height="24" class="d-inline-block me-2">Smitecraft
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#leftnav"
+                aria-controls="leftnav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="leftnav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="gods.html">Gods</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Items</a>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav align-self-end">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Create build</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Login</a>
+            </li>
+          </ul>
+        </div>
+      </div><!-- .container-lg -->
+    </nav>
+
+    <main class="container-lg">
+      <h1>Gods</h1>
+
+      <form class="container" autocomplete="off">
+        <div class="row justify-content-center">
+          <!-- Name -->
+          <div class="col-sm-4 mb-3">
+            <input id="god-name-search" class="form-control mx-auto" type="search" placeholder="Name" aria-label="Search">
+          </div>
+          <!-- Classes -->
+          <div class="col-auto">
+            <div id="god-class-btns" class="form-control form-check form-check-inline d-flex align-items-center"
+             aria-label="God Classes">
+              <label>Classes: </label>
+              <input class="btn-check" id="mage" type="checkbox">
+              <label class="btn" for="mage" style="background-image: url('../img/mage.jpg');"></label>
+              <input class="btn-check" id="guardian" type="checkbox">
+              <label class="btn" for="guardian" style="background-image: url('../img/guardian.jpg');"></label>
+              <input class="btn-check" id="warrior" type="checkbox">
+              <label class="btn" for="warrior" style="background-image: url('../img/warrior.jpg');"></label>
+              <input class="btn-check" id="assassin" type="checkbox">
+              <label class="btn" for="assassin" style="background-image: url('../img/assassin.jpg');"></label>
+              <input class="btn-check" id="hunter" type="checkbox">
+              <label class="btn" for="hunter" style="background-image: url('../img/hunter.jpg');"></label>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <!-- Bootstrap core JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0" crossorigin="anonymous"></script>
+  </body>
+</html>
