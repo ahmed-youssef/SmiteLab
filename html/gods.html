@@ -30,7 +30,7 @@
         <div class="collapse navbar-collapse" id="leftnav">
           <ul class="navbar-nav me-auto">
             <li class="nav-item">
-              <a class="nav-link active" href="gods.html">Gods</a>
+              <a class="nav-link active" href="#" onclick="displaySearch(event)">Gods</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#">Items</a>
@@ -50,40 +50,47 @@
     </nav>
 
     <main id="app" class="container-lg">
-      <h1>Gods</h1>
-
-      <form class="container" autocomplete="off">
-        <div class="row justify-content-center">
-          <!-- Name -->
-          <div class="col-md-4 mb-3">
-            <input id="god-name-search"
-                   class="form-control mx-auto"
-                   v-model="godName"
-                   type="search" placeholder="Name" aria-label="Search">
-          </div>
-          <!-- Roles -->
-          <div class="col-auto">
-            <div id="god-class-btns" class="form-control form-check form-check-inline d-flex align-items-center"
-             aria-label="God Roles">
-              <label>Roles: </label>
-              <input v-model="checkedRoles" value="Mage" class="btn-check" id="mage" type="checkbox">
-              <label class="btn" for="mage" style="background-image: url('../img/mage.jpg');"></label>
-              <input v-model="checkedRoles" value="Guardian" class="btn-check" id="guardian" type="checkbox">
-              <label class="btn" for="guardian" style="background-image: url('../img/guardian.jpg');"></label>
-              <input v-model="checkedRoles" value="Warrior" class="btn-check" id="warrior" type="checkbox">
-              <label class="btn" for="warrior" style="background-image: url('../img/warrior.jpg');"></label>
-              <input v-model="checkedRoles" value="Assassin" class="btn-check" id="assassin" type="checkbox">
-              <label class="btn" for="assassin" style="background-image: url('../img/assassin.jpg');"></label>
-              <input v-model="checkedRoles" value="Hunter" class="btn-check" id="hunter" type="checkbox">
-              <label class="btn" for="hunter" style="background-image: url('../img/hunter.jpg');"></label>
+      <div v-if="selectedGod">
+        <h1>{{ selectedGod.name }}</h1>
+        <img class="d-flex mx-auto" :src="selectedGod.icon" :alt="selectedGod.name">
+        <p class="text-center">Role: {{ selectedGod.role }}</p>
+      </div>
+      <div v-else>
+        <h1>Gods</h1>
+        <form class="container" autocomplete="off">
+          <div class="row justify-content-center">
+            <!-- Name -->
+            <div class="col-md-4 mb-3">
+              <input id="god-name-search"
+                     class="form-control mx-auto"
+                     v-model="godName"
+                     type="search" placeholder="Name" aria-label="Search">
             </div>
-          </div><!-- col -->
-        </div><!-- row -->
-      </form>
+            <!-- Roles -->
+            <div class="col-auto mb-3">
+              <div id="god-class-btns" 
+                   class="form-control form-check form-check-inline d-flex align-items-center"
+               aria-label="God Roles">
+                <label>Roles: </label>
+                <input v-model="checkedRoles" value="Mage" class="btn-check" id="mage" type="checkbox">
+                <label class="btn" for="mage" style="background-image: url('../img/mage.jpg');"></label>
+                <input v-model="checkedRoles" value="Guardian" class="btn-check" id="guardian" type="checkbox">
+                <label class="btn" for="guardian" style="background-image: url('../img/guardian.jpg');"></label>
+                <input v-model="checkedRoles" value="Warrior" class="btn-check" id="warrior" type="checkbox">
+                <label class="btn" for="warrior" style="background-image: url('../img/warrior.jpg');"></label>
+                <input v-model="checkedRoles" value="Assassin" class="btn-check" id="assassin" type="checkbox">
+                <label class="btn" for="assassin" style="background-image: url('../img/assassin.jpg');"></label>
+                <input v-model="checkedRoles" value="Hunter" class="btn-check" id="hunter" type="checkbox">
+                <label class="btn" for="hunter" style="background-image: url('../img/hunter.jpg');"></label>
+              </div>
+            </div><!-- col -->
+          </div><!-- row -->
+        </form>
 
-      <div id="god-list" class="d-flex justify-content-center">
-        <div v-for="god in filteredGods" :key="god.name">
-          <img :src="god.icon" :alt="god.name">
+        <div id="god-list" class="d-flex justify-content-center">
+          <div v-for="god in filteredGods" :key="god.name">
+            <a href="" @click.prevent="displayGod(god)"><img :src="god.icon" :alt="god.name"></a>
+          </div>
         </div>
       </div>
     </main>
@@ -95,8 +102,8 @@
     <!-- Vue dev build (not for production) -->
     <script src="https://unpkg.com/vue@next"></script>
     <script>
-      var gods = [{ name: 'Achilles', icon: 'https://webcdn.hirezstudios.com/smite/god-icons/achilles.jpg', role: 'Warrior' }, 
-	     { name: 'Baron Samedi', icon: 'https://webcdn.hirezstudios.com/smite/god-icons/baron-samedi.jpg', role: 'Mage' }]
+      var gods = [{ name: 'Achilles', icon: 'https://webcdn.hirezstudios.com/smite/god-icons/achilles.jpg', role: 'Warrior' },
+	     { name: 'Baron Samedi', icon: 'https://webcdn.hirezstudios.com/smite/god-icons/baron-samedi.jpg', role: 'Mage' }, {name: 'Agni', role: 'Mage', icon: 'https://webcdn.hirezstudios.com/smite/god-icons/agni.jpg'}]
     </script>
     <script src="../js/gods.js"></script>
   </body>
