@@ -42,8 +42,8 @@ class God:
         # TODO: Abilities and basic attack
 #        self. = god['basicAttack']['itemDescription']['menuitems']
 
-    def toJSON(self):
-        return str(json.dumps(self.__dict__))
+    def to_dict(self):
+        return self.__dict__
 
     def is_physical(self):
         return self.role in ["Warrior", "Hunter", "Assassin"]
