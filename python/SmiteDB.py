@@ -48,6 +48,12 @@ class God(Entry):
         # TODO: Abilities and basic attack
 #        self. = god['basicAttack']['itemDescription']['menuitems']
 
+    def is_physical(self):
+        return self.role in ["Warrior", "Hunter", "Assassin"]
+
+    def is_magical(self):
+        return self.role in ["Mage", "Guardian"]
+
 
 class Item(Entry):
     def __init__(self, item):
