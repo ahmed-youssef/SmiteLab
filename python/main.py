@@ -10,42 +10,44 @@ HOST = '192.168.0.16'
 PORT = 8000
 
 
-# Connect to Smite SVC
 smite_lab = SmiteLab(DEV_ID, AUTH_KEY)
-smite_lab.init_db()
+smite_lab.init()
 
-# Flask
 flask_app = Flask(__name__)
 
-default_navs = {"Gods": {"href": "/gods/", "classes": ""},
-                "Items": {"href": "/gods_json/", "classes": ""},
-                "Create Build": {"href": "/gods_json/", "classes": ""}}
+
+def get_navs(active=None):
+    navs = {"Gods": {"href": "/gods/", "classes": ""},
+            "Items": {"href": "/items/", "classes": ""},
+            "Create Build": {"href": "/json/gods", "classes": ""}}
+    if active:
+        navs[active] = {"href": "#", "classes": " active", "onclick": "displaySearch(event)"}
+    return navs
 
 @flask_app.route('/')
 def home_page():
-    return render_template("home.html", nav_links=default_navs)
+    return render_template("home.html", nav_links=get_navs())
+
 
 @flask_app.route('/gods/')
 def gods_page():
-    gods = smite_lab.god_db.get_all()
-    gods_json = "var gods = " + json.dumps([god.to_dict() for god in gods])
-    navs = default_navs.copy()
-    navs["Gods"] = {"href": "#", "classes": " active", "onclick": "displaySearch(event)"}
-    return render_template("gods.html", nav_links=navs, gods=gods_json)
+    return render_template("gods.html",
+                           nav_links=get_navs("Gods"),
+                           gods=smite_lab.god_db.get_json())
 
-@flask_app.route('/gods_json/')
+
+@flask_app.route('/items/')
+def items_page():
+    return render_template("items.html",
+                           nav_links=get_navs("Items"),
+                           items=smite_lab.item_db.get_json())
+
+
+@flask_app.route('/json/gods')
 def post_gods():
     gods = smite_lab.god_db.get_all()
     return jsonify([god.to_dict() for god in gods])
 
-@flask_app.route('/gods_json/<int:god_id>/')
-def post_god(god_id):
-    god = smite_lab.god_db.get(god_id)
-    if god is None:
-        return "Invalid God ID: %d" % god_id
-    return god.to_dict()
-
 
 flask_app.run(HOST, PORT, debug=True)
-
 # TODO: Check for patch update.

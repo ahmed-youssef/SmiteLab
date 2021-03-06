@@ -1,7 +1,13 @@
+import pickle
 import json
 
 
-class God:
+class Entry:
+    def to_dict(self):
+        return self.__dict__
+
+
+class God(Entry):
     def __init__(self, god):
         self.id = god['id']
         self.name = god['Name']
@@ -42,17 +48,8 @@ class God:
         # TODO: Abilities and basic attack
 #        self. = god['basicAttack']['itemDescription']['menuitems']
 
-    def to_dict(self):
-        return self.__dict__
 
-    def is_physical(self):
-        return self.role in ["Warrior", "Hunter", "Assassin"]
-
-    def is_magical(self):
-        return self.role in ["Mage", "Guardian"]
-
-
-class Item:
+class Item(Entry):
     def __init__(self, item):
         self.id = item['ItemId']
         self.name = item['DeviceName']
@@ -68,48 +65,59 @@ class Item:
 #        self.passive = item['SecondaryDescription']
 
 
-class GodDB:
-    def __init__(self, gods_json):
-        self.db = {}
-        for god_json in gods_json:
-            god = God(god_json)
-            self.db[god.id] = god
-
-    def get(self, god_id):
-        try:
-            return self.db[god_id]
-        except:
-            return None
+class SmiteDB:
+    def __init__(self, constructor, db_path):
+        self.constructor = constructor
+        self.db_path = db_path
 
     def get_all(self):
         return self.db.values()
 
+    def get(self, entry_id):
+        return self.db[entry_id]
 
-class ItemDB:
-    def __init__(self, items_json):
-        self.item_db = {}
-        for item_json in items_json:
-            if self._is_valid(item_json):
-                item = Item(item_json)
-                self.item_db[item.id] = item
+    def get_json(self):
+        return json.dumps([entry.to_dict() for entry in self.get_all()])
 
-    def _is_valid(self, item):
-        return (item['ActiveFlag'] == 'y') and (item['Type'] == "Item")
+    def save(self, entries_json):
+        self.db = {}
+        for entry_json in entries_json:
+            if self.is_valid(entry_json):
+                entry = self.constructor(entry_json)
+                self.db[entry.id] = entry
+        with open(self.db_path, 'wb') as db_file:
+            pickle.dump(self.db, db_file, protocol=pickle.HIGHEST_PROTOCOL)
 
-    def get_item(self, item_id):
-        return self.item_db[item_id]
+    def load(self):
+        try:
+            with open(self.db_path, 'rb') as db_file:
+                self.db = pickle.load(db_file)
+            return True
+        except OSError:
+            print("No DB file found in " + self.db_path)
+            return False
 
-    def get_item_by_name(self, item_name):
-        for item in self.item_db.values():
-            if item.name == item_name:
-                return item
-        return None
+    def is_valid(self, entry_json):
+        return True
+
+
+class GodDB(SmiteDB):
+    def __init__(self):
+        super().__init__(God, 'gods.pickle')
+
+
+class ItemDB(SmiteDB):
+    def __init__(self):
+        super().__init__(Item, 'items.pickle')
+
+    def is_valid(self, item_json):
+        return (item_json['ActiveFlag'] == 'y') and (item_json['Type'] == "Item")
 
     def get_total_price(self, item_id):
-        item = self.get_item(item_id)
+        item = self.get(item_id)
         cost = item.price
         if item.tier > 1:
-            cost += self.item_db[item.root_id].price
+            cost += self.get(item.root_id).price
         if item.tier == 3:
-            cost += self.item_db[item.child_id].price
+            cost += self.get(item.child_id).price
         return cost

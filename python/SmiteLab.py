@@ -1,14 +1,15 @@
 from SmiteApi import SmiteApi
 from SmiteDB import GodDB, ItemDB
-import json
+import pickle
 
 
 class SmiteLab:
     def __init__(self, dev_id, auth_key):
         self.smite_api = SmiteApi(dev_id, auth_key)
-        self.god_db = None
-        self.item_db = None
+        self.god_db = GodDB()
+        self.item_db = ItemDB()
         self.patch_version = 0
+        self.version_path = 'patch_version.pickle'
 
     def connect_to_svc(self):
         print(self.smite_api.ping())
@@ -16,29 +17,22 @@ class SmiteLab:
         print(self.smite_api.test_session())
         print(self.smite_api.get_data_used())
 
-    def update_db(self):
+    def update(self):
         self.connect_to_svc()
+        self.god_db.save(self.smite_api.get_gods())
+        self.item_db.save(self.smite_api.get_items())
         self.patch_version = self.smite_api.get_patch_version()
-        gods_json = self.smite_api.get_gods()
-        self.god_db = GodDB(gods_json)
-        items_json = self.smite_api.get_items()
-        self.item_db = ItemDB(items_json)
-        with open('../json/gods.json', 'w') as f:
-          json.dump(gods_json, f)
-        with open('../json/items.json', 'w') as f:
-          json.dump(items_json, f)
+        with open(self.version_path, 'wb') as f:
+            pickle.dump(self.patch_version, f, protocol=pickle.HIGHEST_PROTOCOL)
 
-    def init_db(self):
-        try:
-          with open('../json/gods.json') as f:
-            gods_json = json.load(f)
-            self.god_db = GodDB(gods_json)
-          with open('../json/items.json') as f:
-            items_json = json.load(f)
-            self.item_db = ItemDB(items_json)
-        except OSError:
-            print("No JSON files found")
-            self.update_db()
+    def init(self):
+        if(self.god_db.load() and self.item_db.load()):
+            with open(self.version_path, 'rb') as f:
+                self.patch_version = pickle.load(f)
+            print("Successfully Loaded from disk")
+        else:
+            print("Updating from Smite Servers")
+            self.update()
 
     def is_update_available(self):
         latest_patch = self.smite_api.get_patch_version()

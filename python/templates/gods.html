@@ -27,14 +27,14 @@ Gods
 
           <!-- Roles -->
           <div class="col-auto mb-3">
-            <div id="god-class-btns" 
+            <div id="god-class-btns"
                  class="form-control form-check form-check-inline d-flex align-items-center"
                  aria-label="God Roles">
               <label>Roles: </label>
               {% for role in ['mage', 'guardian', 'warrior', 'assassin', 'hunter'] %}
                 <input v-model="checkedRoles" value="{{role.capitalize()}}" class="btn-check" id="{{role}}" type="checkbox">
-                <label class="btn" 
-                       for="{{role}}" 
+                <label class="btn"
+                       for="{{role}}"
                        style="background-image: url('{{ url_for('static', filename='img/'+role+'.jpg') }}');"></label>
               {% endfor %}
             </div>
@@ -51,7 +51,7 @@ Gods
   </main>
 
   <script>
-    {{gods | safe}}
+    {{ ("var gods = %s"%gods) | safe}}
   </script>
   <script src="{{ url_for('static', filename='js/gods.js') }}"></script>
 {% endblock %}
