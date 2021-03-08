@@ -1,57 +1,44 @@
-{% extends 'base.html' %}
+{% extends 'entries.html' %}
 
 {% block title %}
 Gods
 {% endblock %}
 
-{% block content %}
-  <main id="app" class="container-lg">
-    <div v-if="selectedGod">
-      {% raw %}
-        <h1>{{ selectedGod.name }}</h1>
-        <img class="d-flex mx-auto" :src="selectedGod.card_img" :alt="selectedGod.name">
-        <p class="text-center">Role: {{ selectedGod.role }}</p>
-      {% endraw %}
+{% block selected %}
+  {% raw %}
+    <h1>{{ selectedEntry.name }}</h1>
+    <img class="d-flex mx-auto"
+         :src="selectedEntry.card_img"
+         :alt="selectedEntry.name">
+    <p class="text-center">Role: {{ selectedEntry.role }}</p>
+  {% endraw %}
+{% endblock %}
+
+{% block form %}
+  <div class="row justify-content-center">
+    <!-- Name -->
+    <div class="col-md-4">
+      <input class="form-control mx-auto entry-name-search"
+             v-model="godName"
+             type="search" placeholder="Name" aria-label="Search">
     </div>
-    <div v-else>
-      <h1>Gods</h1>
-      <form class="container" autocomplete="off">
-        <div class="row justify-content-center">
-          <!-- Name -->
-          <div class="col-md-4 mb-3">
-            <input id="god-name-search"
-                   class="form-control mx-auto"
-                   v-model="godName"
-                   type="search" placeholder="Name" aria-label="Search">
-          </div>
-
-          <!-- Roles -->
-          <div class="col-auto mb-3">
-            <div id="god-class-btns"
-                 class="form-control form-check form-check-inline d-flex align-items-center"
-                 aria-label="God Roles">
-              <label>Roles: </label>
-              {% for role in ['mage', 'guardian', 'warrior', 'assassin', 'hunter'] %}
-                <input v-model="checkedRoles" value="{{role.capitalize()}}" class="btn-check" id="{{role}}" type="checkbox">
-                <label class="btn"
-                       for="{{role}}"
-                       style="background-image: url('{{ url_for('static', filename='img/'+role+'.jpg') }}');"></label>
-              {% endfor %}
-            </div>
-          </div><!-- col -->
-        </div><!-- row -->
-      </form>
-
-      <div id="god-list" class="row justify-content-center">
-        <div class="col-auto p-0" v-for="god in filteredGods" :key="god.name">
-          <a href="" @click.prevent="displayGod(god)"><img :src="god.icon_img" :alt="god.name"></a>
-        </div>
+    <!-- Roles -->
+    <div class="col-auto mb-3">
+      <div id="god-class-btns"
+         class="form-control form-check form-check-inline d-flex align-items-center"
+         aria-label="God Roles">
+        <label>Roles: </label>
+        {% for role in ['mage', 'guardian', 'warrior', 'assassin', 'hunter'] %}
+          <input v-model="checkedRoles"
+                 value="{{role.capitalize()}}"
+                 class="btn-check"
+                 id="{{role}}"
+                 type="checkbox">
+          <label class="btn"
+                 for="{{role}}"
+                 style="background-image: url('{{ url_for('static', filename='img/'+role+'.jpg') }}');"></label>
+        {% endfor %}
       </div>
-    </div>
-  </main>
-
-  <script>
-    {{ ("var gods = %s"%gods) | safe}}
-  </script>
-  <script src="{{ url_for('static', filename='js/gods.js') }}"></script>
+    </div><!-- col -->
+  </div><!-- row -->
 {% endblock %}

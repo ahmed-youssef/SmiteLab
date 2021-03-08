@@ -21,7 +21,7 @@ def get_navs(active=None):
             "Items": {"href": "/items/", "classes": ""},
             "Create Build": {"href": "/json/gods", "classes": ""}}
     if active:
-        navs[active] = {"href": "#", "classes": " active", "onclick": "displaySearch(event)"}
+        navs[active] = {"href": "#", "classes": " active", "onclick": "vm.displaySearch(event)"}
     return navs
 
 @flask_app.route('/')
@@ -33,14 +33,16 @@ def home_page():
 def gods_page():
     return render_template("gods.html",
                            nav_links=get_navs("Gods"),
-                           gods=smite_lab.god_db.get_json())
+                           entries=smite_lab.god_db.get_json(),
+                           script='js/gods.js')
 
 
 @flask_app.route('/items/')
 def items_page():
     return render_template("items.html",
                            nav_links=get_navs("Items"),
-                           items=smite_lab.item_db.get_json())
+                           entries=smite_lab.item_db.get_json(),
+                           script='js/items.js')
 
 
 @flask_app.route('/json/gods')

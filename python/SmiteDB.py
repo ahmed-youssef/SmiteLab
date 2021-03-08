@@ -61,7 +61,7 @@ class Item(Entry):
         self.name = item['DeviceName']
         self.tier = item['ItemTier']
         self.price = item['Price']
-        self.img = item['itemIcon_URL']
+        self.icon_img = item['itemIcon_URL']
         self.is_starter = item['StartingItem']
         self.restricted_roles = item['RestrictedRoles']
         self.root_id = item['RootItemId']
