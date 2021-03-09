@@ -12,10 +12,23 @@ class God(Entry):
         self.id = god['id']
         self.name = god['Name']
         self.role = god['Roles']
+        self.type = god['Type']
         self.speed = god['Speed']
+        # TODO: Use correct values
+        if "Melee" in self.type:
+            self.range = 12
+        else:
+            self.range = 55
 
         self.attack_speed = god['AttackSpeed']
         self.attack_speed_pl = god['AttackSpeedPerLevel']
+        for item in god['basicAttack']['itemDescription']['menuitems']:
+            if item['description'] == "Damage:":
+                basic_attack = item['value'].split('/Lvl')[0].split(" + ")
+                self.attack_dmg = basic_attack[0]
+                self.attack_dmg_pl = basic_attack[1]
+            elif item['description'] == "Progression:":
+                self.attack_progression = item['value']
         self.health = god['Health']
         self.health_pl = god['HealthPerLevel']
         self.hp5 = god['HealthPerFive']
@@ -38,6 +51,14 @@ class God(Entry):
         else:
             assert False, "Invalid Role: "+self.role
 
+        self.ability = {}
+        for i in range(1, 6):
+            self.ability[i] = god['Ability_%d'%i]['Description']['itemDescription']
+            self.ability[i]['name'] = god['Ability_%d'%i]['Summary']
+            self.ability[i]['img'] = god['Ability_%d'%i]['URL']
+            for item in self.ability[i]['menuitems']:
+                if item['description'] == "Damage:":
+                    self.ability[i]['menuitems'].remove(item)
         self.ability1_img = god['godAbility1_URL']
         self.ability2_img = god['godAbility2_URL']
         self.ability3_img = god['godAbility3_URL']

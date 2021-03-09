@@ -6,11 +6,121 @@ Gods
 
 {% block selected %}
   {% raw %}
-    <h1>{{ selectedEntry.name }}</h1>
+    <h1>{{selectedEntry.name}}</h1>
     <img class="d-flex mx-auto"
          :src="selectedEntry.card_img"
          :alt="selectedEntry.name">
-    <p class="text-center">Role: {{ selectedEntry.role }}</p>
+    <table class="table table-striped mx-auto">
+      <tbody>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">General</th>
+        </tr>
+        <tr>
+          <th scope="row">Role</th>
+          <td>{{selectedEntry.role}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Type</th>
+          <td>{{selectedEntry.type}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Speed</th>
+          <td>{{selectedEntry.speed}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Range</th>
+          <td>{{selectedEntry.range}}</td>
+        </tr>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Stats</th>
+        </tr>
+        <tr>
+        <tr>
+          <th scope="row">Power</th>
+          <td>{{selectedEntry.power}} (+{{selectedEntry.power_pl}})</td>
+        </tr>
+          <th scope="row">Health</th>
+          <td>{{selectedEntry.health}} (+{{selectedEntry.health_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">HP5</th>
+          <td>{{selectedEntry.hp5}} (+{{selectedEntry.hp5_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Mana</th>
+          <td>{{selectedEntry.mana}} (+{{selectedEntry.mana_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">MP5</th>
+          <td>{{selectedEntry.mp5}} (+{{selectedEntry.mp5_pl}})</td>
+        </tr>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Basic Attack</th>
+        </tr>
+        <tr>
+          <th scope="row">Speed</th>
+          <td>{{selectedEntry.attack_speed}} (+{{selectedEntry.attack_speed_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Damage</th>
+          <td>{{selectedEntry.attack_dmg}} (+{{selectedEntry.attack_dmg_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Progression</th>
+          <td>{{selectedEntry.attack_progression}}</td>
+        </tr>
+        <tr>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Protections</th>
+        </tr>
+          <th scope="row">Physical</th>
+          <td>{{selectedEntry.phys_prot}} (+{{selectedEntry.phys_prot_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Magical</th>
+          <td>{{selectedEntry.magic_prot}} (+{{selectedEntry.magic_prot_pl}})</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2" scope="colgroup">
+            *Values in parentheses represent the amount gained per level.
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+    <h2>Abilities</h2>
+    <div class="container border mb-2" v-for="i in 5">
+      <div class="d-flex align-items-center">
+        <img class="me-2"
+             :src="selectedEntry.ability[i].img"
+             :alt="selectedEntry.ability[i].name">
+        <h3 class="flex-fill text-center">{{selectedEntry.ability[i].name}}</h3>
+      </div>
+      <div class="row justify-content-center" v-show="i != 5">
+        <div class="col-6 border">
+          Cooldown: {{selectedEntry.ability[i].cooldown}}.
+        </div>
+        <div class="col-6 border">
+          Cost: {{selectedEntry.ability[i].cost}} mana.
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-4 border"
+             v-for="item in selectedEntry.ability[i].menuitems"
+             :key="item.description">
+          {{item.description}} {{item.value}}
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-6 border"
+             v-for="item in selectedEntry.ability[i].rankitems"
+             :key="item.description">
+          {{item.description}} {{item.value}}
+        </div>
+      </div>
+      <p>{{selectedEntry.ability[i].description}}</p>
+    </div>
   {% endraw %}
 {% endblock %}
 

@@ -1,6 +1,6 @@
 h1 {
   text-align: center;
-  margin: 50px auto;
+  margin: 2rem auto;
 }
 
 #god-class-btns {
@@ -37,4 +37,30 @@ input.entry-name-search {
   border-radius: 4px;
   border: 5px solid #ddd;
   box-shadow: 4px 4px 8px 0 grey;
+}
+
+table.table {
+  width: 50%;
+  margin-top: 1rem;
+  vertical-align: middle;
+}
+
+table.table th, table.table td {
+  padding-bottom: 0px;
+  padding-top: 0px;
+}
+
+table.table tfoot {
+  font-size: 0.75rem;
+  color: grey;
+}
+
+tr.table-dark th {
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+tr th[scope="row"] {
+  width: 1%;
+  white-space: nowrap;
 }
