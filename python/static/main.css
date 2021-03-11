@@ -3,27 +3,6 @@ h1 {
   margin: 2rem auto;
 }
 
-#god-class-btns {
-  border: 1px solid #ced4da;
-  height: 38px;
-}
-
-#god-class-btns label {
-  margin: 0 1rem 0 0;
-}
-
-#god-class-btns label.btn {
-  width: 30px;
-  height: 24px;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  box-shadow: none;
-}
-
-#god-class-btns .btn-check:checked + label {
-  border: solid darkturquoise;
-}
-
 input.entry-name-search {
   width: 80%;
   height: 38px;
@@ -63,4 +42,25 @@ tr.table-dark th {
 tr th[scope="row"] {
   width: 1%;
   white-space: nowrap;
+}
+
+div.entry-checkbox {
+  height: 38px;
+}
+
+div.entry-checkbox label {
+  margin: 0 1rem 0 0;
+}
+
+div.entry-checkbox label.btn {
+  width: 30px;
+  height: 24px;
+  padding: 0px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: none!important;
+}
+
+div.entry-checkbox .btn-check:checked + label {
+  border: solid darkturquoise;
 }

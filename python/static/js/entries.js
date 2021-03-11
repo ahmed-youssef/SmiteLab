@@ -37,6 +37,16 @@ const entries_mixin = {
         }
       }
       return selectedEntry;
+    },
+    findEntrybyId(id) {
+      entry = null;
+      for(var i = 0; i < entries.length; i++) {
+        if(entries[i].id == id) {
+          entry = entries[i];
+          break;
+        }
+      }
+      return entry;
     }
   }
 };

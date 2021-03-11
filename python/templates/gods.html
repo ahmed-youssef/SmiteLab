@@ -90,7 +90,7 @@ Gods
       </tfoot>
     </table>
     <h2>Abilities</h2>
-    <div class="container border mb-2" v-for="i in 5">
+    <div class="container border mb-2" v-for="i of 5">
       <div class="d-flex align-items-center">
         <img class="me-2"
              :src="selectedEntry.ability[i].img"
@@ -133,20 +133,19 @@ Gods
              type="search" placeholder="Name" aria-label="Search">
     </div>
     <!-- Roles -->
-    <div class="col-auto mb-3">
-      <div id="god-class-btns"
-         class="form-control form-check form-check-inline d-flex align-items-center"
+    <div class="entry-checkbox col-auto mb-3">
+      <div class="form-control form-check form-check-inline d-flex align-items-center justify-content-evenly"
          aria-label="God Roles">
-        <label>Roles: </label>
+        <label>Roles:</label>
         {% for role in ['mage', 'guardian', 'warrior', 'assassin', 'hunter'] %}
-          <input v-model="checkedRoles"
-                 value="{{role.capitalize()}}"
+          <input id="{{role}}"
                  class="btn-check"
-                 id="{{role}}"
+                 v-model="checkedRoles"
+                 value="{{role.capitalize()}}"
                  type="checkbox">
           <label class="btn"
                  for="{{role}}"
-                 style="background-image: url('{{ url_for('static', filename='img/'+role+'.jpg') }}');"></label>
+                 style="background-image: url('{{ url_for('static', filename='img/'+role+'.png') }}');"></label>
         {% endfor %}
       </div>
     </div><!-- col -->

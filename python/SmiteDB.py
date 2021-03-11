@@ -87,9 +87,9 @@ class Item(Entry):
         self.restricted_roles = item['RestrictedRoles']
         self.root_id = item['RootItemId']
         self.child_id = item['ChildItemId']
-        # TODO: Item Stats
-#        self. = item['ItemDescription']['Menuitems']
-#        self.passive = item['SecondaryDescription']
+        self.info = item['ShortDesc']
+        self.stats = item['ItemDescription']['Menuitems']
+        self.passive = item['ItemDescription']['SecondaryDescription']
 
 
 class SmiteDB:
@@ -109,9 +109,10 @@ class SmiteDB:
     def save(self, entries_json):
         self.db = {}
         for entry_json in entries_json:
-            if self.is_valid(entry_json):
+            if self._is_valid(entry_json):
                 entry = self.constructor(entry_json)
                 self.db[entry.id] = entry
+        self._pre_dump()
         with open(self.db_path, 'wb') as db_file:
             pickle.dump(self.db, db_file, protocol=pickle.HIGHEST_PROTOCOL)
 
@@ -124,8 +125,11 @@ class SmiteDB:
             print("No DB file found in " + self.db_path)
             return False
 
-    def is_valid(self, entry_json):
+    def _is_valid(self, entry_json):
         return True
+
+    def _pre_dump(self):
+        pass
 
 
 class GodDB(SmiteDB):
@@ -137,14 +141,16 @@ class ItemDB(SmiteDB):
     def __init__(self):
         super().__init__(Item, 'items.pickle')
 
-    def is_valid(self, item_json):
-        return (item_json['ActiveFlag'] == 'y') and (item_json['Type'] == "Item")
+    def _is_valid(self, item_json):
+        return (item_json['ActiveFlag'] == 'y') and (item_json['Type'] == "Item") and (item_json['ItemTier'] < 4)
+
+    def _pre_dump(self):
+        for item in self.get_all():
+            item.total_price = self.get_total_price(item.id)
 
     def get_total_price(self, item_id):
         item = self.get(item_id)
         cost = item.price
-        if item.tier > 1:
-            cost += self.get(item.root_id).price
-        if item.tier == 3:
-            cost += self.get(item.child_id).price
+        if item.child_id != 0:
+            cost += self.get_total_price(item.child_id)
         return cost

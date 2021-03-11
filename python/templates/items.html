@@ -10,11 +10,78 @@ Items
     <img class="d-flex mx-auto"
          :src="selectedEntry.icon_img"
          :alt="selectedEntry.name">
+    <table class="table table-striped mx-auto">
+      <tbody>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Info</th>
+        </tr>
+        <tr>
+          <th scope="row">Description</th>
+          <td>{{selectedEntry.info}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Tier</th>
+          <td>{{selectedEntry.tier}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Price</th>
+          <td>{{selectedEntry.price}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Total Price</th>
+          <td>{{selectedEntry.total_price}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Stats</th>
+          <td>
+            <div v-for="stat of selectedEntry.stats">
+              {{stat.Value + " " + stat.Description}}
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Secondary</th>
+          <td>{{selectedEntry.passive}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Type</th>
+          <td>{{selectedEntry.is_starter? 'Starter': 'Regular'}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Restricted to</th>
+          <td>{{selectedEntry.restricted_roles}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Tier Tree</th>
+          <td>{{get_tier_tree(selectedEntry)}}</td>
+        </tr>
+      </tbody>
+    </table>
   {% endraw %}
 {% endblock %}
 
 {% block form %}
-  <input class="form-control mx-auto entry-name-search"
-         v-model="searchedName"
-         type="search" placeholder="Name" aria-label="Search">
+  <div class="row justify-content-center">
+    <!-- Name -->
+    <div class="col-md-4">
+      <input class="form-control mx-auto entry-name-search"
+             v-model="searchedName"
+             type="search" placeholder="Name" aria-label="Search">
+    </div>
+    <!-- Tier -->
+    <div class="entry-checkbox col-auto mb-3">
+      <div class="form-control form-check form-check-inline d-flex align-items-center justify-content-evenly"
+         aria-label="Item Tiers">
+      <label>Tiers:</label>
+        {% for i in range(1, 4) %}
+          <input id="Tier{{i}}"
+                 class="btn-check"
+                 v-model="checkedTiers"
+                 value="{{i}}"
+                 type="checkbox">
+          <label class="btn btn-primary" for="Tier{{i}}">{{i}}</label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
 {% endblock %}

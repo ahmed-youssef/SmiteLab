@@ -1,8 +1,6 @@
 #!/usr/local/bin/python3
 from SmiteLab import SmiteLab
 from flask import Flask, jsonify, render_template
-import json
-
 # Constants
 DEV_ID = "3732"
 AUTH_KEY = "01D63DA71C424238BFB34FA9A36C543C"
@@ -23,6 +21,7 @@ def get_navs(active=None):
     if active:
         navs[active] = {"href": "#", "classes": " active", "onclick": "vm.displaySearch(event)"}
     return navs
+
 
 @flask_app.route('/')
 def home_page():
