@@ -16,14 +16,39 @@ const app = Vue.createApp({
         (this.checkedTiers.includes(item.tier.toString())));
 
       return filteredItems;
+    },
+    item_tiers() {
+      return this.get_tiers(this.selectedEntry);
+    },
+    item_tree() {
+      return this.get_tier_tree(this.selectedEntry);
     }
   },
   methods: {
-    get_tier_tree(item) {
-      if(item.child_id == 0) {
-        return item.name;
+    get_tiers(item) {
+      var tiers = [];
+      if(item) {
+        tiers.push(item);
+        if(item.child_id) {
+          var child_item = this.findEntrybyId(item.child_id);
+          tiers = this.get_tiers(child_item);
+          tiers.push(item);
+        }
       }
-      return this.get_tier_tree(this.findEntrybyId(item.child_id)) + " => " + item.name;
+      return tiers;
+    },
+    get_tier_tree(item) {
+      if(!item) {
+        return [];
+      }
+      var root = this.findEntrybyId(item.root_id);
+      var tier2 = entries.filter((item) => (item.child_id == root.id));
+      tier2.sort(function(a, b){return a.id - b.id});
+      var tier3 = entries.filter((item) =>
+        ((item.root_id == root.id) && (item.tier == 3)));
+      tier3.sort(function(a, b){return a.child_id - b.child_id});
+
+      return {1: [root], 2: tier2, 3: tier3};
     }
   }
 });

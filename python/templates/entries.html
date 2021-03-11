@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <main id="app" class="container-lg">
+  <div id="app" class="container-lg">
     <div v-if="selectedEntry">
       {% block selected %}
       {% endblock %}
@@ -20,7 +20,7 @@
         </div>
       </div>
     </div>
-  </main>
+  </div>
 
   <script>
     {{ ("var entries = %s"%entries) | safe}}

@@ -34,7 +34,7 @@ Items
         <tr>
           <th scope="row">Stats</th>
           <td>
-            <div v-for="stat of selectedEntry.stats">
+            <div v-for="stat of selectedEntry.stats" :key="stat.Description">
               {{stat.Value + " " + stat.Description}}
             </div>
           </td>
@@ -52,12 +52,29 @@ Items
           <td>{{selectedEntry.restricted_roles}}</td>
         </tr>
         <tr>
-          <th scope="row">Tier Tree</th>
-          <td>{{get_tier_tree(selectedEntry)}}</td>
+          <th scope="row">Tiers</th>
+          <td>
+            <div class="d-inline-flex me-2"
+                 v-for="tier of item_tiers"
+                 :key="tier.tier">
+              <a href="#" @click.prevent="displayEntry(tier)">
+                <img :src="tier.icon_img" :alt="tier.name">
+              </a>
+            </div>
+          </td>
         </tr>
       </tbody>
     </table>
   {% endraw %}
+  <h2>Item Tree</h2>
+  {% for i in range(3, 0, -1) %}
+    <div class="d-flex justify-content-center entry-list">
+      <a v-for="item of item_tree[{{i}}]"
+         href="#" @click.prevent="displayEntry(item)">
+        <img :src="item.icon_img" :alt="item.name">
+      </a>
+    </div>
+  {% endfor %}
 {% endblock %}
 
 {% block form %}

@@ -1,6 +1,22 @@
-h1 {
+footer.footer {
   text-align: center;
+  padding: 0.5rem;
+}
+
+footer.footer p {
+  margin: 0px;
+}
+
+h1, h2, h3 {
+  text-align: center;
+}
+
+h1 {
   margin: 2rem auto;
+}
+
+h2 {
+  margin: 1rem auto;
 }
 
 input.entry-name-search {
@@ -32,6 +48,11 @@ table.table th, table.table td {
 table.table tfoot {
   font-size: 0.75rem;
   color: grey;
+}
+
+table.table img {
+  width: 50px;
+  height: 50px;
 }
 
 tr.table-dark th {
