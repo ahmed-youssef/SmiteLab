@@ -16,13 +16,17 @@ const entries_mixin = {
   },
   methods: {
     displayEntry(entry) {
-      history.pushState(entry, null, "?entry="+entry.name);
-      this.selectedEntry = entry;
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+      if(!this.selectedEntry || (entry.id !== this.selectedEntry.id)) {
+        history.pushState(entry, null, "?entry="+entry.name);
+        this.selectedEntry = entry;
+      }
     },
     displaySearch(event) {
       event.preventDefault();
       history.pushState(null, null, window.location.pathname);
-      this.selectedEntry = null
+      this.selectedEntry = null;
       return false;
     },
     entryPopStateHandler(event) {

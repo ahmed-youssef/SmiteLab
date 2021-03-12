@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div id="app" class="container-lg h-100">
+    {% block app %}
+    {% endblock %}
+  </div>
+
+  {% block scripts %}
+  {% endblock %}
+  <script>
+    {{ ("var entries = %s"%entries) | safe}}
+  </script>
+  <script src="{{ url_for('static', filename=script) }}"></script>
+{% endblock %}

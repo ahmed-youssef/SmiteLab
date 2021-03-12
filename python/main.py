@@ -25,7 +25,10 @@ def get_navs(active=None):
 
 @flask_app.route('/')
 def home_page():
-    return render_template("home.html", nav_links=get_navs())
+    return render_template("home.html",
+                           nav_links=get_navs(),
+                           entries=smite_lab.get_all_json(),
+                           script='js/home.js')
 
 
 @flask_app.route('/gods/')

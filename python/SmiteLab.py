@@ -37,3 +37,6 @@ class SmiteLab:
     def is_update_available(self):
         latest_patch = self.smite_api.get_patch_version()
         return (latest_patch > self.patch_version)
+
+    def get_all_json(self):
+        return self.god_db.get_json() + "; var items = " + self.item_db.get_json()
