@@ -1,0 +1,108 @@
+{% extends 'base_script.html' %}
+
+{% block title %}
+Create Build
+{% endblock %}
+
+{% block app %}
+  <h1>Create Build</h1>
+  <div id="god-selection" class="row align-items-center justify-content-center">
+    <div class="col-sm-auto text-center">
+      <label class="form-label" for="selected-god">Select God</label>
+    </div>
+    <div class="col-sm-auto mb-2">
+      <input id="selected-god" 
+             class="form-control mx-auto" 
+             v-model="godName"
+             type="search" placeholder="Name">
+    </div>
+    <div class="col-sm-auto mb-2">
+      <img class="d-flex mx-auto" src="{{ url_for('static', filename='img/select_god.png') }}">
+    </div>
+  </div>
+  <div>
+    <h2>Stats</h2>
+    <img class="d-flex mx-auto" src="https://via.placeholder.com/180x385">
+    <table class="table table-striped mx-auto">
+      <tbody>
+      {% raw %}
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">General</th>
+        </tr>
+        <tr>
+          <th scope="row">Speed</th>
+          <td>{{selectedEntry.speed}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Range</th>
+          <td>{{selectedEntry.range}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Power</th>
+          <td>{{selectedEntry.power}} (+{{selectedEntry.power_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Health</th>
+          <td>{{selectedEntry.health}} (+{{selectedEntry.health_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">HP5</th>
+          <td>{{selectedEntry.hp5}} (+{{selectedEntry.hp5_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Mana</th>
+          <td>{{selectedEntry.mana}} (+{{selectedEntry.mana_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">MP5</th>
+          <td>{{selectedEntry.mp5}} (+{{selectedEntry.mp5_pl}})</td>
+        </tr>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Basic Attack</th>
+        </tr>
+        <tr>
+          <th scope="row">Speed</th>
+          <td>{{selectedEntry.attack_speed}} (+{{selectedEntry.attack_speed_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Damage</th>
+          <td>{{selectedEntry.attack_dmg}} (+{{selectedEntry.attack_dmg_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Progression</th>
+          <td>{{selectedEntry.attack_progression}}</td>
+        </tr>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Protections</th>
+        </tr>
+        <tr>
+          <th scope="row">Physical</th>
+          <td>{{selectedEntry.phys_prot}} (+{{selectedEntry.phys_prot_pl}})</td>
+        </tr>
+        <tr>
+          <th scope="row">Magical</th>
+          <td>{{selectedEntry.magic_prot}} (+{{selectedEntry.magic_prot_pl}})</td>
+        </tr>
+      {% endraw %}
+      </tbody>
+    </table>
+  </div>
+  <div class="row align-items-center justify-content-center">
+    <div class="col-sm-auto text-center">
+      <label class="form-label" for="selected-item">
+        Select Items
+      </label>
+    </div>
+    <div class="col-sm-auto mb-2">
+      <input id="selected-item" class="form-control" type="search" placeholder="Name">
+    </div>
+  </div>
+  <div id="item-selection" class="d-flex justify-content-center">
+    {% for i in range(6) %}
+      <img class="me-1 mb-2" src="{{ url_for('static', filename='img/select_item.png') }}">
+    {% endfor %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}

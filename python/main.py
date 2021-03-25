@@ -4,7 +4,7 @@ from flask import Flask, jsonify, render_template
 # Constants
 DEV_ID = "3732"
 AUTH_KEY = "01D63DA71C424238BFB34FA9A36C543C"
-HOST = '192.168.0.16'
+HOST = '0.0.0.0'
 PORT = 8000
 
 
@@ -17,7 +17,7 @@ flask_app = Flask(__name__)
 def get_navs(active=None):
     navs = {"Gods": {"href": "/gods/", "classes": ""},
             "Items": {"href": "/items/", "classes": ""},
-            "Create Build": {"href": "/json/gods", "classes": ""}}
+            "Create Build": {"href": "/build/", "classes": ""}}
     if active:
         navs[active] = {"href": "#", "classes": " active", "onclick": "vm.displaySearch(event)"}
     return navs
@@ -45,6 +45,14 @@ def items_page():
                            nav_links=get_navs("Items"),
                            entries=smite_lab.item_db.get_json(),
                            script='js/items.js')
+
+
+@flask_app.route('/build/')
+def build_page():
+    return render_template("build.html",
+                           nav_links=get_navs("Create Build"),
+                           entries=smite_lab.get_all_json(),
+                           script='js/build.js')
 
 
 @flask_app.route('/json/gods')

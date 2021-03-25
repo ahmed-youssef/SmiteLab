@@ -9,6 +9,7 @@ class Entry:
 
 class God(Entry):
     def __init__(self, god):
+        self.is_god = True
         self.id = god['id']
         self.name = god['Name']
         self.role = god['Roles']
@@ -66,8 +67,6 @@ class God(Entry):
         self.passive_img = god['godAbility5_URL']
         self.card_img = god['godCard_URL']
         self.icon_img = god['godIcon_URL']
-        # TODO: Abilities and basic attack
-#        self. = god['basicAttack']['itemDescription']['menuitems']
 
     def is_physical(self):
         return self.role in ["Warrior", "Hunter", "Assassin"]
@@ -78,6 +77,7 @@ class God(Entry):
 
 class Item(Entry):
     def __init__(self, item):
+        self.is_god = False
         self.id = item['ItemId']
         self.name = item['DeviceName']
         self.tier = item['ItemTier']
