@@ -15,14 +15,31 @@ Create Build
              class="form-control mx-auto" 
              v-model="godName"
              type="search" placeholder="Name">
+      <a v-for="entry of filteredGods"
+         href="#"
+         :key="entry.name"
+         @click="god_selected(entry)">
+        <div class="main-search-results">
+        {% raw %}
+          <img :src="entry.icon_img" :alt="entry.name">{{entry.name}}
+        {% endraw %}
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-auto text-center">
+      <label class="form-label">Level:</label>
     </div>
     <div class="col-sm-auto mb-2">
-      <img class="d-flex mx-auto" src="{{ url_for('static', filename='img/select_god.png') }}">
+      <select class="form-select" v-model="godLevel" aria-label="God Level">
+        {% for i in range(1, 21) %}
+        <option value="{{i}}">{{i}}</option>
+        {% endfor %}
+      </select>
     </div>
   </div>
-  <div>
+  <div v-if="selectedGod">
     <h2>Stats</h2>
-    <img class="d-flex mx-auto" src="https://via.placeholder.com/180x385">
+    <img class="d-flex mx-auto" :src="selectedGod.card_img">
     <table class="table table-striped mx-auto">
       <tbody>
       {% raw %}
@@ -31,57 +48,57 @@ Create Build
         </tr>
         <tr>
           <th scope="row">Speed</th>
-          <td>{{selectedEntry.speed}}</td>
+          <td>{{selectedGod.speed}}</td>
         </tr>
         <tr>
           <th scope="row">Range</th>
-          <td>{{selectedEntry.range}}</td>
+          <td>{{selectedGod.range}}</td>
         </tr>
         <tr>
           <th scope="row">Power</th>
-          <td>{{selectedEntry.power}} (+{{selectedEntry.power_pl}})</td>
+          <td>{{Math.round(selectedGod.power+selectedGod.power_pl*godLevel)}}</td>
         </tr>
         <tr>
           <th scope="row">Health</th>
-          <td>{{selectedEntry.health}} (+{{selectedEntry.health_pl}})</td>
+          <td>{{Math.round(selectedGod.health+selectedGod.health_pl*godLevel)}}</td>
         </tr>
         <tr>
           <th scope="row">HP5</th>
-          <td>{{selectedEntry.hp5}} (+{{selectedEntry.hp5_pl}})</td>
+          <td>{{Math.round((selectedGod.hp5+selectedGod.hp5_pl*godLevel)*10)/10}}</td>
         </tr>
         <tr>
           <th scope="row">Mana</th>
-          <td>{{selectedEntry.mana}} (+{{selectedEntry.mana_pl}})</td>
+          <td>{{Math.round(selectedGod.mana+selectedGod.mana_pl*godLevel)}}</td>
         </tr>
         <tr>
           <th scope="row">MP5</th>
-          <td>{{selectedEntry.mp5}} (+{{selectedEntry.mp5_pl}})</td>
+          <td>{{Math.round((selectedGod.mp5+selectedGod.mp5_pl*godLevel)*10)/10}}</td>
         </tr>
         <tr class="table-dark">
           <th colspan="2" scope="colgroup">Basic Attack</th>
         </tr>
         <tr>
           <th scope="row">Speed</th>
-          <td>{{selectedEntry.attack_speed}} (+{{selectedEntry.attack_speed_pl}})</td>
+          <td>{{Math.round((selectedGod.attack_speed+selectedGod.attack_speed_pl*godLevel)*100)/100}}</td>
         </tr>
         <tr>
           <th scope="row">Damage</th>
-          <td>{{selectedEntry.attack_dmg}} (+{{selectedEntry.attack_dmg_pl}})</td>
+          <td>{{Math.round(selectedGod.attack_dmg+selectedGod.attack_dmg_pl*godLevel)}}</td>
         </tr>
         <tr>
           <th scope="row">Progression</th>
-          <td>{{selectedEntry.attack_progression}}</td>
+          <td>{{selectedGod.attack_progression}}</td>
         </tr>
         <tr class="table-dark">
           <th colspan="2" scope="colgroup">Protections</th>
         </tr>
         <tr>
           <th scope="row">Physical</th>
-          <td>{{selectedEntry.phys_prot}} (+{{selectedEntry.phys_prot_pl}})</td>
+          <td>{{Math.round(selectedGod.phys_prot+selectedGod.phys_prot_pl*godLevel)}}</td>
         </tr>
         <tr>
           <th scope="row">Magical</th>
-          <td>{{selectedEntry.magic_prot}} (+{{selectedEntry.magic_prot_pl}})</td>
+          <td>{{Math.round(selectedGod.magic_prot+selectedGod.magic_prot_pl*godLevel)}}</td>
         </tr>
       {% endraw %}
       </tbody>

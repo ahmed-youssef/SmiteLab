@@ -23,13 +23,17 @@ class God(Entry):
 
         self.attack_speed = god['AttackSpeed']
         self.attack_speed_pl = god['AttackSpeedPerLevel']
-        for item in god['basicAttack']['itemDescription']['menuitems']:
-            if item['description'] == "Damage:":
-                basic_attack = item['value'].split('/Lvl')[0].split(" + ")
-                self.attack_dmg = basic_attack[0]
-                self.attack_dmg_pl = basic_attack[1]
-            elif item['description'] == "Progression:":
-                self.attack_progression = item['value']
+        if self.name != 'Gilgamesh':
+          for item in god['basicAttack']['itemDescription']['menuitems']:
+              if item['description'] == "Damage:":
+                  basic_attack = item['value'].split('/Lvl')[0].split(" + ")
+                  self.attack_dmg = float(basic_attack[0])
+                  self.attack_dmg_pl = float(basic_attack[1])
+              elif item['description'] == "Progression:":
+                  self.attack_progression = item['value']
+        else:
+            self.attack_dmg = 0
+            self.attack_dmg_pl = 0
         self.health = god['Health']
         self.health_pl = god['HealthPerLevel']
         self.hp5 = god['HealthPerFive']

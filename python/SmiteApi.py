@@ -4,7 +4,7 @@ import requests
 from enum import Enum
 
 # Definitions
-SVC_URL = "http://api.smitegame.com/smiteapi.svc/"
+SVC_URL = "https://api.smitegame.com/smiteapi.svc/"
 
 
 class LanguageCodes(Enum):

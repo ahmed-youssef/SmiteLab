@@ -2,13 +2,19 @@ const app = Vue.createApp({
   data() {
     return {
       godName: '',
+      godLevel: 20,
+      selectedGod: null,
     }
   },
   computed: {
-    filtered_gods() {
+    filteredGods() {
       var filtered = [];
 
-      this.filter_by_name(entries, godName, filtered);
+      if(this.selectedGod) {
+        return [];
+      }
+
+      this.filter_by_name(entries, this.godName, filtered);
       return filtered;
     }
   },
@@ -21,18 +27,22 @@ const app = Vue.createApp({
       }
 
       for(god of entries) {
-        if(i >= 10) {
+        if(i >= 5) {
           break;
         }
-        if(this.name_match(name, god.name)) {
+        if(this.name_match(god.name)) {
           filtered.push(god);
           i++;
         }
       }
     },
     name_match(entry_name) {
-      return (entry_name.toLowerCase().indexOf(this.searchedName.toLowerCase()) > -1);
+      return (entry_name.toLowerCase().indexOf(this.godName.toLowerCase()) > -1);
+    },
+    god_selected(god) {
+      this.godName = god.name;
+      this.selectedGod = god;
     }
   }
 });
-//const vm = app.mount('#app')
+const vm = app.mount('#app')
