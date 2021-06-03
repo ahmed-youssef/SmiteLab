@@ -53,4 +53,4 @@ const entries_mixin = {
       return entry;
     }
   }
-};
+}

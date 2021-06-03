@@ -6,30 +6,30 @@ Create Build
 
 {% block app %}
   <h1>Create Build</h1>
-  <div id="god-selection" class="row align-items-center justify-content-center">
-    <div class="col-sm-auto text-center">
-      <label class="form-label" for="selected-god">Select God</label>
+  <div id="god-selection" class="row justify-content-center">
+    <div class="col-sm-auto mb-2 d-flex">
+      <label class="form-label" for="selected-god">God</label>
+      <div class="d-flex flex-column">
+        <input id="selected-god" 
+               class="form-control mx-auto" 
+               v-model="godName"
+               :disabled="selectedGod"
+               type="search" placeholder="Name">
+        <a v-for="god of filteredGods"
+           href="#"
+           :key="god.name"
+           @click="god_selected(god)">
+          <div class="main-search-results">
+          {% raw %}
+            <img :src="god.icon_img" :alt="god.name">{{god.name}}
+          {% endraw %}
+          </div>
+        </a>
+      </div>
+      <button class="btn-close" @click="reset_god()" type="button" aria-label="Close"></button>
     </div>
-    <div class="col-sm-auto mb-2">
-      <input id="selected-god" 
-             class="form-control mx-auto" 
-             v-model="godName"
-             type="search" placeholder="Name">
-      <a v-for="entry of filteredGods"
-         href="#"
-         :key="entry.name"
-         @click="god_selected(entry)">
-        <div class="main-search-results">
-        {% raw %}
-          <img :src="entry.icon_img" :alt="entry.name">{{entry.name}}
-        {% endraw %}
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-auto text-center">
-      <label class="form-label">Level:</label>
-    </div>
-    <div class="col-sm-auto mb-2">
+    <div class="col-sm-auto d-flex mb-2">
+      <label class="form-label">Level</label>
       <select class="form-select" v-model="godLevel" aria-label="God Level">
         {% for i in range(1, 21) %}
         <option value="{{i}}">{{i}}</option>
@@ -38,88 +38,124 @@ Create Build
     </div>
   </div>
   <div v-if="selectedGod">
-    <h2>Stats</h2>
+    {% raw %}
+    <h2>{{selectedGod.name}}</h2>
     <img class="d-flex mx-auto" :src="selectedGod.card_img">
+    <h2>Stats</h2>
     <table class="table table-striped mx-auto">
       <tbody>
-      {% raw %}
         <tr class="table-dark">
-          <th colspan="2" scope="colgroup">General</th>
-        </tr>
-        <tr>
-          <th scope="row">Speed</th>
-          <td>{{selectedGod.speed}}</td>
-        </tr>
-        <tr>
-          <th scope="row">Range</th>
-          <td>{{selectedGod.range}}</td>
+          <th colspan="2" scope="colgroup">Offensive</th>
         </tr>
         <tr>
           <th scope="row">Power</th>
-          <td>{{Math.round(selectedGod.power+selectedGod.power_pl*godLevel)}}</td>
+          <td>{{computedStats.power}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Attack Damage</th>
+          <td>{{computedStats.attack_dmg}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Attack Speed</th>
+          <td>{{computedStats.attack_speed}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Critical Chance</th>
+          <td>{{computedStats.crit+"%"}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Flat Penetration</th>
+          <td>{{computedStats.flat_pen}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Percent Penetration</th>
+          <td>{{computedStats.percent_pen+"%"}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Lifesteal</th>
+          <td>{{computedStats.lifesteal+"%"}}</td>
+        </tr>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Defensive</th>
         </tr>
         <tr>
           <th scope="row">Health</th>
-          <td>{{Math.round(selectedGod.health+selectedGod.health_pl*godLevel)}}</td>
+          <td>{{computedStats.health}}</td>
         </tr>
         <tr>
           <th scope="row">HP5</th>
-          <td>{{Math.round((selectedGod.hp5+selectedGod.hp5_pl*godLevel)*10)/10}}</td>
+          <td>{{computedStats.hp5}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Physical Protection</th>
+          <td>{{computedStats.phys_prots}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Magical Protection</th>
+          <td>{{computedStats.magical_prots}}</td>
+        </tr>
+        <tr>
+          <th scope="row">CCR</th>
+          <td>{{computedStats.ccr+"%"}}</td>
+        </tr>
+        <tr class="table-dark">
+          <th colspan="2" scope="colgroup">Utility</th>
+        </tr>
+        <tr>
+          <th scope="row">Movement Speed</th>
+          <td>{{computedStats.speed}}</td>
+        </tr>
+        <tr>
+          <th scope="row">CDR</th>
+          <td>{{computedStats.cdr+"%"}}</td>
         </tr>
         <tr>
           <th scope="row">Mana</th>
-          <td>{{Math.round(selectedGod.mana+selectedGod.mana_pl*godLevel)}}</td>
+          <td>{{computedStats.mana}}</td>
         </tr>
         <tr>
           <th scope="row">MP5</th>
-          <td>{{Math.round((selectedGod.mp5+selectedGod.mp5_pl*godLevel)*10)/10}}</td>
+          <td>{{computedStats.mp5}}</td>
         </tr>
-        <tr class="table-dark">
-          <th colspan="2" scope="colgroup">Basic Attack</th>
-        </tr>
-        <tr>
-          <th scope="row">Speed</th>
-          <td>{{Math.round((selectedGod.attack_speed+selectedGod.attack_speed_pl*godLevel)*100)/100}}</td>
-        </tr>
-        <tr>
-          <th scope="row">Damage</th>
-          <td>{{Math.round(selectedGod.attack_dmg+selectedGod.attack_dmg_pl*godLevel)}}</td>
-        </tr>
-        <tr>
-          <th scope="row">Progression</th>
-          <td>{{selectedGod.attack_progression}}</td>
-        </tr>
-        <tr class="table-dark">
-          <th colspan="2" scope="colgroup">Protections</th>
-        </tr>
-        <tr>
-          <th scope="row">Physical</th>
-          <td>{{Math.round(selectedGod.phys_prot+selectedGod.phys_prot_pl*godLevel)}}</td>
-        </tr>
-        <tr>
-          <th scope="row">Magical</th>
-          <td>{{Math.round(selectedGod.magic_prot+selectedGod.magic_prot_pl*godLevel)}}</td>
-        </tr>
-      {% endraw %}
       </tbody>
     </table>
-  </div>
-  <div class="row align-items-center justify-content-center">
-    <div class="col-sm-auto text-center">
-      <label class="form-label" for="selected-item">
-        Select Items
-      </label>
+    <div class="row align-items-center justify-content-center mb-2">
+      <div class="col-sm-auto text-center">
+        <label class="form-label" for="selected-item">Items</label>
+      </div>
+      <div class="col-sm-auto mb-2">
+        <input id="selected-item" 
+               class="form-control" 
+               v-model="itemName" 
+               type="search" placeholder="Name"
+               :disabled="itemNum >= 6">
+        <a v-for="item of filteredItems"
+           href="#"
+           :key="item.name"
+           @click.prevent="item_selected(item)">
+          <div class="main-search-results">
+            <img :src="item.icon_img" :alt="item.name">{{item.name}}
+          </div>
+        </a>
+      </div>
     </div>
-    <div class="col-sm-auto mb-2">
-      <input id="selected-item" class="form-control" type="search" placeholder="Name">
+    <div id="item-selection" class="d-flex justify-content-center">
+      <div class="d-flex flex-column align-items-center me-2 mb-2" v-for="item of selectedItems">
+        <img :src="item.icon_img">
+        <button class="btn-close" @click="reset_item(item.id)" type="button" aria-label="Close"></button>
+      </div>
     </div>
-  </div>
-  <div id="item-selection" class="d-flex justify-content-center">
-    {% for i in range(6) %}
-      <img class="me-1 mb-2" src="{{ url_for('static', filename='img/select_item.png') }}">
-    {% endfor %}
+    <h2>Item Passives</h2>
+    <div>
+      <ul>
+        <li v-for="passive of computedStats.passives">{{passive}}</li>
+        <li v-if="computedStats.passives.length == 0">None</li>
+      </ul>
+    </div>
+    {% endraw %}
   </div>
 {% endblock %}
 
 {% block scripts %}
+  <script src="{{ url_for('static', filename='js/utility.js') }}"></script>
 {% endblock %}

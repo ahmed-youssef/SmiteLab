@@ -50,9 +50,11 @@ class God(Entry):
         if self.is_magical():
             self.power = god['MagicalPower']
             self.power_pl = god['MagicalPowerPerLevel']
+            self.is_phys = False
         elif self.is_physical():
             self.power = god['PhysicalPower']
             self.power_pl = god['PhysicalPowerPerLevel']
+            self.is_phys = True
         else:
             assert False, "Invalid Role: "+self.role
 
@@ -94,6 +96,26 @@ class Item(Entry):
         self.info = item['ShortDesc']
         self.stats = item['ItemDescription']['Menuitems']
         self.passive = item['ItemDescription']['SecondaryDescription']
+        self.is_phys = self.is_physical()
+        self.is_magical = self.is_magical()
+
+    def is_physical(self):
+        for stat in self.stats:
+            if stat["Description"] == "Physical Power":
+                return True;
+        for stat in self.stats:
+            if stat["Description"] == "Magical Power":
+                return False;
+        return True;
+
+    def is_magical(self):
+        for stat in self.stats:
+            if stat["Description"] == "Magical Power":
+                return True;
+        for stat in self.stats:
+            if stat["Description"] == "Physical Power":
+                return False;
+        return True;
 
 
 class SmiteDB:
