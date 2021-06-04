@@ -7,7 +7,7 @@ Create Build
 {% block app %}
   <h1>Create Build</h1>
   <div id="god-selection" class="row justify-content-center">
-    <div class="col-sm-auto mb-2 d-flex">
+    <div class="col-sm-auto d-flex justify-content-center mb-2">
       <label class="form-label" for="selected-god">God</label>
       <div class="d-flex flex-column">
         <input id="selected-god" 
@@ -28,7 +28,7 @@ Create Build
       </div>
       <button class="btn-close" @click="reset_god()" type="button" aria-label="Close"></button>
     </div>
-    <div class="col-sm-auto d-flex mb-2">
+    <div class="col-sm-auto d-flex justify-content-center mb-2">
       <label class="form-label">Level</label>
       <select class="form-select" v-model="godLevel" aria-label="God Level">
         {% for i in range(1, 21) %}

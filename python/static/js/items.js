@@ -3,7 +3,7 @@ const app = Vue.createApp({
   data() {
     return {
       searchedName: '',
-      checkedTiers: ["1", "2", "3"],
+      checkedTiers: ["3"],
     }
   },
   computed: {

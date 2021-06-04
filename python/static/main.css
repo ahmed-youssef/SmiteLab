@@ -117,10 +117,24 @@ div.main-search-results img {
   background-color: #303030;
 }
 
+#god-selection label,button {
+  margin-right: .5rem;
+  margin-top: .5rem;
+}
+
+#god-selection select {
+  width: auto;
+  height: 40px;
+}
+
 #item-selection img {
   width: 50px;
   height: 50px;
   box-shadow: 4px 4px 8px 0 grey;
   border-radius: 20%;
   background-color: #303030;
+}
+
+#item-selection button {
+  margin: 5px 0 0 0;
 }
