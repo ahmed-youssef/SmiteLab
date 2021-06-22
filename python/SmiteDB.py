@@ -127,7 +127,10 @@ class SmiteDB:
         return self.db.values()
 
     def get(self, entry_id):
-        return self.db[entry_id]
+        try:
+            return self.db[entry_id]
+        except:
+            return None
 
     def get_json(self):
         return json.dumps([entry.to_dict() for entry in self.get_all()])
@@ -176,6 +179,9 @@ class ItemDB(SmiteDB):
 
     def get_total_price(self, item_id):
         item = self.get(item_id)
+        if item is None:
+            print("Item ID %d not found"%item_id)
+            return 0
         cost = item.price
         if item.child_id != 0:
             cost += self.get_total_price(item.child_id)

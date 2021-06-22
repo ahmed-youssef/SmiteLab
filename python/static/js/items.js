@@ -26,11 +26,14 @@ const app = Vue.createApp({
   },
   methods: {
     get_tiers(item) {
+      if(!item) {
+        return [];
+      }
       var tiers = [];
-      if(item) {
-        tiers.push(item);
-        if(item.child_id) {
-          var child_item = this.findEntrybyId(item.child_id);
+      tiers.push(item);
+      if(item.child_id) {
+        var child_item = this.findEntrybyId(item.child_id);
+        if(child_item) {
           tiers = this.get_tiers(child_item);
           tiers.push(item);
         }
@@ -42,6 +45,9 @@ const app = Vue.createApp({
         return [];
       }
       var root = this.findEntrybyId(item.root_id);
+      if(!root) {
+        return [];
+      }
       var tier2 = entries.filter((item) => (item.child_id == root.id));
       tier2.sort(function(a, b){return a.id - b.id});
       var tier3 = entries.filter((item) =>
