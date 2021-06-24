@@ -61,5 +61,5 @@ def post_gods():
     return jsonify([god.to_dict() for god in gods])
 
 
-flask_app.run(HOST, PORT, debug=True)
-# TODO: Check for patch update.
+#if __name__ == "__main__":
+#    flask_app.run(HOST, PORT, debug=True)
