@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Feedback
+{% endblock %}
+
+{% block content %}
+<div class="container-lg h-100">
+  <h1>Contact us</h1>
+  <h2>About</h2>
+  <p>This webesite is in its alpha stage. My aim is to help fellow the smite player base experiment with builds in an 
+     easy and intuitive way, and best of all completely free. Please fill out the form below for any comments,  
+     suggestions, or general feedback. 
+  </p>
+  <h2>Feedback form</h2>
+  <form id="feedback-form" class="mb-3" method=post>
+    <label for="inputSubject" class="form-label">Subject</label>
+    <input type="text" class="form-control" name="inputSubject">
+    <label for="inputEmail" class="form-label">Email address</label>
+    <input type="email" class="form-control" name="inputEmail" aria-describedby="emailHelp">
+    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+    <label for="inputMessage" class="form-label">Message</label>
+    <textarea name="inputMessage" class="form-control" rows="6"></textarea>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+{% endblock %}

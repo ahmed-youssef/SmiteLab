@@ -138,3 +138,11 @@ div.main-search-results img {
 #item-selection button {
   margin: 5px 0 0 0;
 }
+
+#feedback-form input {
+  width: 300px;
+}
+
+p.text-contact-us {
+  color: blue;
+}

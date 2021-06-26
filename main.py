@@ -1,6 +1,8 @@
 #!/usr/local/bin/python3
 from SmiteLab import SmiteLab
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
+import smtplib, ssl
+
 # Constants
 DEV_ID = "3732"
 AUTH_KEY = "01D63DA71C424238BFB34FA9A36C543C"
@@ -55,11 +57,26 @@ def build_page():
                            script='js/build.js')
 
 
+@flask_app.route('/feedback/', methods=['GET', 'POST'])
+def feedback_page():
+    if request.method == 'POST':
+        context = ssl.create_default_context()
+        email = "smitecraftdev@gmail.com"
+        input_email = request.form.get('inputEmail')
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context) as server:
+            server.login(email, "$mitecraftonly1")
+            message = """Subject: %s\n\nFrom: %s\nMessage:\n%s
+            """%(request.form.get('inputSubject'), input_email, request.form.get('inputMessage'))
+            server.sendmail(input_email, email, message)
+    return render_template("feedback.html",
+                           nav_links=get_navs())
+
+
 @flask_app.route('/json/gods')
 def post_gods():
     gods = smite_lab.god_db.get_all()
     return jsonify([god.to_dict() for god in gods])
 
 
-#if __name__ == "__main__":
-#    flask_app.run(HOST, PORT, debug=True)
+if __name__ == "__main__":
+    flask_app.run(HOST, PORT, debug=True)

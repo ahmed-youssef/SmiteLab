@@ -4,4 +4,3 @@ json/
 *.swp
 .DS_Store
 img/*
-*.pickle
